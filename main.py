@@ -1,22 +1,25 @@
-import requests
-from helpers import safe_request
+from fastapi import FastAPI
+from pydantic import BaseModel
 
-print("---------- Task 1 ----------")
-url = "https://jsonplaceholder.typicode.com/users/1"
-r = safe_request("GET", url)
-print(f"Name: {r.json()['name']}")
+app = FastAPI()
+@app.get("/")
 
-print()
-print("---------- Task 2 ----------")
-payload = {"title": "Test lead", "body": "Needs a website", "budget": 1000, "userId": 1}
-r = safe_request("POST", "https://jsonplaceholder.typicode.com/posts", json=payload)
-print(f"Status Code: {r.status_code}")
+def home():
+    return {"message": "Welcome to the FastAPI application!"}
 
-print()
-print("---------- Task 3 ----------")
-url = "https://jsonplaceholder.typicode.com/posts/99999"
-try:
-    r = safe_request("GET", url)
-    print(f"Name: {r.json()['name']}")
-except requests.exceptions.HTTPError as e:
-    print(f"HTTP Error: {e}")
+@app.get("/health")
+
+def health():
+    return {"status": "ok"}
+
+
+class Lead(BaseModel):
+    name: str
+    email: str
+    message: str
+    budget: int = 0
+
+@app.post("/webhook")
+def receive_lead(lead: Lead):
+    print(lead)
+    return {"status": "received", "name": lead.name}
