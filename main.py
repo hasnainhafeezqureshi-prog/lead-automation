@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
+from sheets import add_lead
 
 app = FastAPI()
 @app.get("/")
@@ -22,4 +23,5 @@ class Lead(BaseModel):
 @app.post("/webhook")
 def receive_lead(lead: Lead):
     print(lead)
+    add_lead(lead.name, lead.email, lead.message, lead.budget)
     return {"status": "received", "name": lead.name}

@@ -6,4 +6,10 @@ gc = gspread.oauth(
 )
 
 sheet = gc.open("Leads").sheet1
-print(sheet.get_all_values())
+
+def add_lead(name, email, message, budget):
+    sheet.append_row([name, email, message, budget])
+
+if __name__ == "__main__":
+    add_lead("My Test", "my_test@example.com", "My test lead", 1500)
+    print("Lead Added")
