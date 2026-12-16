@@ -1,10 +1,10 @@
 from helpers import safe_request
 
 lead = {
-    "name": "John Doe",
-    "email": "johndoe@gmail.com",
-    "message": "I am interested in your services.",
-    "budget": 1000
+    "name": "Hasan",
+    "email": "hasan@gmail.com",
+    "message": "I want you to automate lead follow ups for me ASAP.",
+    "budget": 10000
 }
 
 r = safe_request("POST", "https://snipping-ladies-karaoke.ngrok-free.dev/webhook", json=lead)

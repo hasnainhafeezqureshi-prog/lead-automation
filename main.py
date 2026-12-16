@@ -1,15 +1,15 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 from sheets import add_lead
+from ai import analyze_lead
 
 app = FastAPI()
-@app.get("/")
 
+@app.get("/")
 def home():
     return {"message": "Welcome to the FastAPI application!"}
 
 @app.get("/health")
-
 def health():
     return {"status": "ok"}
 
@@ -23,5 +23,6 @@ class Lead(BaseModel):
 @app.post("/webhook")
 def receive_lead(lead: Lead):
     print(lead)
-    add_lead(lead.name, lead.email, lead.message, lead.budget)
+    analysis = analyze_lead(lead.name, lead.message, lead.budget)
+    add_lead(lead.name, lead.email, lead.message, lead.budget, analysis.category, analysis.urgency, analysis.summary)
     return {"status": "received", "name": lead.name}
