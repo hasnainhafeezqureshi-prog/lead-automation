@@ -12,7 +12,7 @@ def safe_request(method, url, retries=3, **kwargs):
                 continue
             r.raise_for_status()
             return r
-        except requests.exceptions.Timeout:
+        except (requests.exceptions.Timeout, requests.exceptions.ConnectionError):
             print("Timed out, retrying...")
             time.sleep(2 ** attempt)
     raise RuntimeError(f"Failed after {retries} tries: {url}")

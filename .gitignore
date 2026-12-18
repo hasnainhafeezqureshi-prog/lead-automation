@@ -2,3 +2,6 @@
 __pycache__/
 credentials.json
 token.json
+token_gmail.json
+app.log
+backup_leads.txt

@@ -8,7 +8,7 @@ load_dotenv()
 
 client = genai.Client(api_key=os.getenv("GENAI_API_KEY"))
 
-class LeadAnalalysis(BaseModel):
+class LeadAnalysis(BaseModel):
     category: Literal["website", "automation", "marketing", "other"]
     urgency: Literal["low", "medium", "high"]
     summary: str
@@ -16,7 +16,7 @@ class LeadAnalalysis(BaseModel):
 
 def analyze_lead(name, message, budget):
     prompt = (
-        f"A new lead named {name} wrote: '{message}'. Their budget is {budget}.\n Classify the lead, rate how urgent it is, write a one-sentence summary for the business owner, and write a short, polite reply email body addressed to the lead."
+        f"A new lead named {name} wrote: '{message}'. Their budget is {budget}.\n Classify the lead, rate how urgent it is, write a one-sentence summary for the business owner, and write a short, polite reply email body addressed to the lead. Sign off as 'The Lead Automation Team' and do not use any placeholders. Their budget is {budget} (0 means not specified)"
     ) 
 
     response = client.models.generate_content(
@@ -24,7 +24,7 @@ def analyze_lead(name, message, budget):
         contents= prompt,
         config = {
             "response_mime_type": "application/json",
-            "response_schema": LeadAnalalysis
+            "response_schema": LeadAnalysis
         }
     )
 

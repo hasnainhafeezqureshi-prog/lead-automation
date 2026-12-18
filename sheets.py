@@ -5,9 +5,9 @@ gc = gspread.oauth(
     authorized_user_filename="token.json"
 )
 
-sheet = gc.open("Leads").sheet1
 
 def add_lead(name, email, message, budget, category, urgency, summary):
+    sheet = gc.open("Leads").sheet1
     sheet.append_row([name, email, message, budget, category, urgency, summary])
 
 if __name__ == "__main__":

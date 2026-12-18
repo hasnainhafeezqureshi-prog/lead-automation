@@ -1,7 +1,16 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 from sheets import add_lead
-from ai import analyze_lead
+from ai import analyze_lead, LeadAnalysis
+from email_sender import send_reply
+import logging
+
+import logging
+logging.basicConfig(
+    filename="app.log",
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(message)s",
+)
 
 app = FastAPI()
 
@@ -22,7 +31,28 @@ class Lead(BaseModel):
 
 @app.post("/webhook")
 def receive_lead(lead: Lead):
+    logging.info(f"Lead received: {lead.email}")
     print(lead)
-    analysis = analyze_lead(lead.name, lead.message, lead.budget)
-    add_lead(lead.name, lead.email, lead.message, lead.budget, analysis.category, analysis.urgency, analysis.summary)
+    try:
+        analysis = analyze_lead(lead.name, lead.message, lead.budget)
+    except Exception as e:
+        logging.error(f"AI failed for {lead.email}: {e}")
+        analysis = LeadAnalysis(
+        category="other",
+        urgency="medium",
+        summary="AI unavailable",
+        reply="Thanks for reaching out. We'll get back to you soon.",
+    )
+    try:
+        add_lead(lead.name, lead.email, lead.message, lead.budget, analysis.category, analysis.urgency, analysis.summary)
+    except Exception as e:
+        logging.error(f"Sheet failed for {lead.email}: {e}")
+        with open("backup_leads.txt", "a") as f:
+            f.write(f"{lead}\n")
+
+    try:
+        send_reply(lead.email, "Thanks for reaching out", analysis.reply)
+    except Exception as e:
+        logging.error(f"Email failed for {lead.email}: {e}")
+    
     return {"status": "received", "name": lead.name}
