@@ -47,8 +47,5 @@ Python, FastAPI, Pydantic, Gemini API, Google Sheets API (OAuth), Gmail API (OAu
 - Google tokens expire after 7 days while the app is in Testing mode
 - runs locally, so production use needs hosting
 
-## Demo
-[Video link, added in the next step]
-
 ## Author
 Hasnain Qureshi, https://linktr.ee/hasnainhafeezqureshi
