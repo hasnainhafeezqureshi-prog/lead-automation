@@ -2,7 +2,7 @@ from helpers import safe_request
 import requests
 
 URL = "http://127.0.0.1:8000/webhook"
-EMAIL = "hasnainhafeezqureshi@gmail.com"
+EMAIL = "your_email@gmail.com"
 
 leads = [
     {"name": "Sara Ahmed", "email": EMAIL, "message": "I need a website by Friday for my clinic", "budget": 2000},
