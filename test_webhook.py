@@ -2,19 +2,19 @@ from helpers import safe_request
 import requests
 
 URL = "http://127.0.0.1:8000/webhook"
-EMAIL = "your_email@gmail.com"
+EMAIL = "hasnainhafeezqureshi@gmail.com"
 
-leads = [
-    {"name": "Sara Ahmed", "email": EMAIL, "message": "I need a website by Friday for my clinic", "budget": 2000},
-    {"name": "Bilal", "email": EMAIL, "message": "hello", "budget": 0},
-    {"name": "Hira Khan", "email": EMAIL, "message": "Can you automate my WhatsApp replies?"},
-    {"email": EMAIL, "message": "Missing name test", "budget": 100}
-]
+lead = {
+    "name": "Hasan",
+    "email": EMAIL,
+    "message": "I need a website for my dental clinic by next week.",
+    "budget": 1000
+}
 
-for lead in leads:
-    try:
-        r = safe_request("POST", URL, json=lead)
-        print(r.status_code, r.json())
-    except requests.exceptions.HTTPError as e:
-        print("Rejected:", e)
-        
+try:
+    r = safe_request("POST", URL, json=lead, timeout=60)
+    print(r.status_code, r.json())
+except requests.exceptions.HTTPError as e:
+    print("Rejected:", e)
+
+

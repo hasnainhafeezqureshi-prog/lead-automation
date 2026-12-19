@@ -2,7 +2,7 @@ import time
 import requests
 
 
-def safe_request(method, url, retries=3, **kwargs):
+def safe_request(method, url, retries=3, timeout=10,**kwargs):
     for attempt in range(retries):
         try:
             r = requests.request(method, url, timeout=10, **kwargs)
